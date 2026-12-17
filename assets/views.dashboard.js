@@ -69,7 +69,7 @@
       html += '<div class="bento">';
 
       /* hero */
-      html += '<div class="tile tile-hero">' +
+      html += '<div class="tile tile-hero tile-ink">' +
         '<p class="hero-eyebrow">' + new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) + '</p>' +
         '<h1 class="hero-title">' + greet + '</h1>' +
         '<p class="page-sub">' + (due.length || late.length
@@ -84,25 +84,25 @@
       '</div>';
 
       /* stats */
-      html += '<div class="tile tile-stat">' +
+      html += '<div class="tile tile-stat tile-yellow">' +
         '<div class="stat-label">Due today</div>' +
         '<div class="stat-value">' + due.length + (late.length ? ' <small>+' + late.length + '</small>' : '') + '</div>' +
         '<div class="stat-foot">' + (late.length ? late.length + ' running late' : 'all on time') + '</div>' +
       '</div>';
 
-      html += '<div class="tile tile-stat">' +
+      html += '<div class="tile tile-stat tile-mint">' +
         '<div class="stat-label">Habits</div>' +
         '<div class="stat-value">' + habitsDone + '<small>/' + habitsTotal + '</small></div>' +
         '<div class="stat-foot">' + habitPct + '% of today</div>' +
       '</div>';
 
-      html += '<div class="tile tile-stat">' +
+      html += '<div class="tile tile-stat tile-orange">' +
         '<div class="stat-label">Spent this month</div>' +
         '<div class="stat-value">' + U.money(spent) + '</div>' +
         '<div class="stat-foot">' + (budget ? 'of ' + U.money(budget) : 'no budget set') + '</div>' +
       '</div>';
 
-      html += '<div class="tile tile-stat">' +
+      html += '<div class="tile tile-stat tile-coral">' +
         '<div class="stat-label">Study</div>' +
         '<div class="stat-value">' + studyPct + '<small>%</small></div>' +
         '<div class="stat-foot">' + s.subjects.length + ' subjects tracked</div>' +
@@ -120,7 +120,7 @@
       html += '</div>';
 
       /* habits */
-      html += '<div class="tile tile-side">' +
+      html += '<div class="tile tile-side tile-lilac">' +
         '<div class="card-head"><h3>Habits</h3><button class="link" data-action="nav.go" data-nav="habits">Open</button></div>';
       if (!s.habits.length) {
         html += '<div class="empty"><strong>No habits yet</strong>Add one in the Habits tab.</div>';
@@ -164,7 +164,7 @@
         });
 
         html += '<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">' +
-          '<div style="flex:0 0 128px;max-width:128px">' + App.donut(segs, U.money(spent), 'spent') + '</div>' +
+          '<div style="flex:0 0 128px;max-width:128px">' + App.donut(segs, U.money(spent), 'spent', 'sm') + '</div>' +
           '<div class="legend" style="flex:1 1 130px">';
         catKeys.slice(0, 4).forEach(function (c, i) {
           html += '<div class="legend-row">' +
