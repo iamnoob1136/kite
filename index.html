@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="description" content="Kite — a personal tracker for tasks, habits, money and study.">
+<title>Kite · personal tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c8cff'/%3E%3Cpath d='M16 7l7 9-7 9-7-9z' fill='%230b0f17'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Kite</span>
+    </div>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="sidebar-foot">
+      <button class="btn btn-ghost btn-sm" data-action="settings.theme" title="Switch theme">
+        <span id="theme-label">Dark</span>
+      </button>
+      <span class="stamp" id="stamp"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script src="assets/store.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+<script src="assets/views.dashboard.js?v=1"></script>
+<script src="assets/views.tasks.js?v=1"></script>
+<script src="assets/views.habits.js?v=1"></script>
+<script src="assets/views.expenses.js?v=1"></script>
+<script src="assets/views.study.js?v=1"></script>
+<script src="assets/views.settings.js?v=1"></script>
+<script>App.init();</script>
+</body>
+</html>
