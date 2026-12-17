@@ -35,8 +35,8 @@
     var last14 = 0;
     for (var i = 0; i < 14; i++) if (h.log[U.addDays(today, -i)]) last14++;
 
-    return '<div class="card" style="padding:15px">' +
-      '<div class="habit" style="border:0;padding:0;background:none">' +
+    return '<div class="habit-card">' +
+      '<div class="habit-head">' +
         '<span class="habit-dot" style="background:' + h.color + '"></span>' +
         '<div class="habit-main">' +
           '<div class="habit-name">' + U.esc(h.name) + '</div>' +

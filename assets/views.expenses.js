@@ -104,7 +104,7 @@
         '</form>' +
       '</div>';
 
-      html += '<div class="grid grid-2">';
+      html += '<div class="grid grid-2" style="align-items:start">';
 
       /* categories */
       html += '<div class="card">' +
@@ -112,14 +112,20 @@
       if (!catKeys.length) {
         html += '<div class="empty">Nothing logged for this month.</div>';
       } else {
-        catKeys.forEach(function (c) {
+        var segs = catKeys.map(function (c, i) {
+          return { value: cats[c], color: App.CAT_COLORS[i % App.CAT_COLORS.length] };
+        });
+        html += '<div class="donut-wrap">' +
+          App.donut(segs, U.money(spent), U.monthLabel(mk).split(' ')[0]) +
+          '<div class="legend">';
+        catKeys.forEach(function (c, i) {
           var w = spent ? Math.round((cats[c] / spent) * 100) : 0;
-          html += '<div class="cat-row">' +
-            '<span class="cat-name">' + U.esc(c) + '</span>' +
-            '<span class="cat-amt">' + U.money(cats[c]) + ' · ' + w + '%</span>' +
-            '<div class="bar" style="height:6px"><i style="width:' + Math.max(w, 2) + '%"></i></div>' +
+          html += '<div class="legend-row">' +
+            '<i style="background:' + App.CAT_COLORS[i % App.CAT_COLORS.length] + '"></i>' +
+            U.esc(c) + '<b>' + U.money(cats[c]) + '</b><span>' + w + '%</span>' +
           '</div>';
         });
+        html += '</div></div>';
       }
       html += '</div>';
 

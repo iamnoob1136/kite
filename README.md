@@ -1,6 +1,6 @@
 # Kite — personal tracker
 
-A small, fast web app that keeps four things in one place: **tasks with reminders**, **daily habits with streaks**, **expenses**, and **study progress**. No accounts, no build step, no server. Open it and it works.
+A small, fast web app in a soft neomorphic, bento-tiled style that keeps four things in one place: **tasks with reminders**, **daily habits with streaks**, **expenses**, and **study progress**. No accounts, no build step, no server. Open it and it works.
 
 Everything is plain HTML, CSS and JavaScript. You can read it, edit it and host it for free.
 
@@ -75,9 +75,38 @@ assets/views.settings.js   settings screen
 
 Each screen registers itself with `App.view('name', { render })`, its buttons with `App.action('name', fn)` and its forms with `App.form('name', fn)`. Buttons in the HTML carry `data-action="name"`, forms carry `data-form="name"`. Adding a screen means adding one file and one `<script>` tag in `index.html`.
 
-## Editing the look
+## The look: neomorphism + bento
 
-All colours are CSS variables at the top of `assets/style.css` — `--accent` is the purple, `--green`, `--red`, `--amber` are the status colours. Change them under `:root` for dark mode and under `[data-theme="light"]` for light mode.
+Two ideas carry the whole design.
+
+**Neomorphism** — surfaces are the same colour as the background and get their shape from paired shadows: a light one top-left, a dark one bottom-right. Things that are *up* (cards, buttons, nav items) get the outer pair; things that are *pressed in* (inputs, the active nav item, a finished task, progress tracks) get the same pair turned inward. All of it lives in `assets/style.css` as five tokens:
+
+```css
+--raise:      9px 9px 18px var(--sh-dark), -9px -9px 18px var(--sh-light);   /* cards */
+--raise-sm:   5px 5px 11px ...;   /* buttons, chips, small rows */
+--raise-lg:  16px 16px 34px ...;  /* modals, the mobile tab bar */
+--inset:      inset 5px 5px 10px ...;   /* inputs, active states */
+--inset-sm:   inset 3px 3px 6px ...;    /* compact wells */
+```
+
+Because the surface and the background are the same colour, **changing `--bg` and `--surface` together re-skins the entire app**. `--sh-dark` and `--sh-light` are what make the depth read, so keep them a shade darker and a shade lighter than the surface.
+
+**Bento** — the Today screen is a 12-column grid of tiles with different spans:
+
+```css
+.tile-hero { grid-column: span 8; }   /* greeting */
+.tile-cta  { grid-column: span 4; }   /* new task */
+.tile-stat { grid-column: span 3; }   /* four small stats */
+.tile-wide { grid-column: span 8; }   /* focus list */
+.tile-side { grid-column: span 4; }   /* habits */
+.tile-half { grid-column: span 6; }   /* upcoming + money */
+```
+
+Below 1080px the tiles collapse to 12-wide and the stats go two-up; below 720px everything stacks and the sidebar becomes the floating bottom bar.
+
+**Theme.** Light is the default. The dark variant is the same neomorphic system with darker shadow values (`html[data-theme="dark"]` at the top of the stylesheet), toggled from the sidebar or Settings. Note the `html[...]` prefix — without it, any element carrying `data-theme` (like the theme buttons themselves) would pick up the other theme's variables.
+
+**Accent.** `--accent` (a warm red) and `--accent-2` (orange) drive the gradients, the progress bars and the donut chart. `App.CAT_COLORS` in `assets/app.js` is the category palette used by the donut and legend.
 
 ## Notes
 

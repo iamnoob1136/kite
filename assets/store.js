@@ -10,8 +10,8 @@
 
   function defaults() {
     return {
-      version: 1,
-      settings: { theme: 'dark', currency: '₹', monthlyBudget: 8000, sample: false },
+      version: 2,
+      settings: { theme: 'light', currency: '₹', monthlyBudget: 8000, sample: false },
       tasks: [],
       habits: [],
       expenses: [],
@@ -99,6 +99,8 @@
         expenses: Array.isArray(saved.expenses) ? saved.expenses : [],
         subjects: Array.isArray(saved.subjects) ? saved.subjects : []
       };
+      // v2: the app moved to the light neomorphic look — start existing users there once
+      if ((saved.version || 1) < 2) out.settings.theme = 'light';
       return out;
     } catch (e) {
       console.error('Kite: could not parse saved data', e);

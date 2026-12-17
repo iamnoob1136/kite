@@ -2,7 +2,7 @@
 var App = (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.2.0';
   var BUILT = '18 Dec 2026';
 
   var Views = {};
@@ -56,6 +56,26 @@ var App = (function () {
     },
     clamp: function (n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
   };
+
+  /* ---------------- charts ---------------- */
+
+  var CAT_COLORS = ['#ff4b3e', '#ff8a3d', '#f2b544', '#4a7cf7', '#8b5cf6', '#0e9f9f', '#1fae76', '#94a3b8'];
+
+  /* Conic-gradient donut. segs: [{value, color}] */
+  function donut(segs, label, sub) {
+    var total = U.sum(segs, function (s) { return s.value; });
+    if (!total) return '';
+    var acc = 0;
+    var stops = segs.map(function (s) {
+      var from = (acc / total) * 100;
+      acc += s.value;
+      var to = (acc / total) * 100;
+      return s.color + ' ' + from.toFixed(2) + '% ' + to.toFixed(2) + '%';
+    });
+    return '<div class="donut" style="--seg: conic-gradient(' + stops.join(', ') + ')">' +
+      '<div class="donut-hole"><div><b>' + label + '</b><span>' + sub + '</span></div></div>' +
+    '</div>';
+  }
 
   /* ---------------- icons ---------------- */
 
@@ -177,7 +197,7 @@ var App = (function () {
     var lbl = document.getElementById('theme-label');
     if (lbl) lbl.textContent = t === 'light' ? 'Light' : 'Dark';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'light' ? '#f5f7fc' : '#0b0f17');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#e8edf5' : '#222a36');
   }
 
   /* ---------------- toast / modal ---------------- */
@@ -340,7 +360,7 @@ var App = (function () {
     version: VERSION,
     get route() { return route; },
     get ui() { return ui; },
-    U: U, Data: Data, ICONS: ICONS,
+    U: U, Data: Data, ICONS: ICONS, CAT_COLORS: CAT_COLORS, donut: donut,
     view: function (name, obj) { Views[name] = obj; },
     action: function (name, fn) { actions[name] = fn; },
     form: function (name, fn) { forms[name] = fn; },
